@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SignUp Form</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #8ecf68, #69ba5b);
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .signup-box {
+      background-color: rgba(0, 0, 0, 0.05);
+      padding: 40px;
+      border-radius: 10px;
+      width: 350px;
+      text-align: center;
+    }
+
+    .signup-box h2 {
+      color: white;
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .signup-box input[type="text"],
+    .signup-box input[type="email"],
+    .signup-box input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .signup-box input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .signup-box label {
+      font-size: 13px;
+      color: white;
+      display: block;
+      text-align: left;
+      margin-top: 10px;
+    }
+
+    .signup-box button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      letter-spacing: 3px;
+      margin-top: 20px;
+    }
+
+    .signup-box .login-text {
+      margin-top: 20px;
+      color: white;
+      font-size: 13px;
+    }
+
+    .signup-box .login-text a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="signup-box">
+      <h2>SignUp Form</h2>
+
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+      <label>
+        <input type="checkbox" name="terms"> I Agree To The Terms & Conditions
+      </label>
+
+      <button type="submit">SIGNUP</button>
+
+      <div class="login-text">
+        Don't have an Account? <a href="{% url 'login' %}">Login Now!</a><br>
+        Go to HOME page <a href="/">HOME!</a>
+      </div>
+
+      {% if messages %}
+        {% for message in messages %}
+          <p style="color: white; margin-top: 10px;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+
+      {% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="{{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<style>
+  .messages { list-style-type: none; padding: 0; }
+  .error { color: red; }
+  .success { color: green; }
+</style>
+    </div>
+  </form>
+</body>
+</html>

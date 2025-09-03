@@ -1,0 +1,44 @@
+{% load static %}
+{% include 'header.html' %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+    <title>🐾PetKart-Login Page</title>
+</head>
+<body>
+    <div class="container">
+        <div class="row mt-3">
+            <div class="col-md-4 p-2 shadow mx-auto" style="background-color: paleturquoise">
+                <h2 align="center">Login</h2>
+                {% if errmsg %}
+                    <div class="alert alert-danger">
+                        {{errmsg}}
+                    </div>
+                {% endif %}
+                <form method="POST" action="/login">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="input1" class="form-label"><strong>UserID:</strong></label>
+                        <input type="email" class="form-control" name="uname" id="input1" placeholder="Enter username">
+                    </div><!-- username div ends-->
+                    <div class="mb-3">
+                        <label for="input2" class="form-label"><strong>Password:</strong></label>
+                        <input type="password" class="form-control" name="upass" id="input2" placeholder="Enter password">
+                    </div><!-- password div ends-->
+                    <div class="mb-3 mt-3">
+                        <input type="submit" class="btn btn-success" value="Login">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Not User? <a href="/register">Sign-up</a>
+                    </div>
+                </form>
+            </div>
+        </div> <!-- row div ends-->
+    </div> <!-- container div ends-->
+
+
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+</html>

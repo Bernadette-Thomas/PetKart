@@ -1,0 +1,79 @@
+{% load static %}
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'assets/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+    <title>🐾PetKart-Register Page</title>
+</head>
+<body>
+    
+    {% include 'header.html' %}
+
+    <div class="container">
+        <div class="row mt-3">
+            
+            <div class="col-md-4 p-2 shadow mx-auto" style="background-color: paleturquoise">
+                <h2 align="center">SIGN-UP</h2>
+                {% if errmsg %}
+                    <div class="alert alert-danger">
+                        {{errmsg}}
+                    </div>
+                {% endif %}
+                {% if success %}
+                    <div class="alert alert-success">
+                        {{success}}
+                    </div>
+                {% endif %}
+                <form method="POST" action="/register">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="emailInput" class="form-label"><strong>UserID:</strong></label>
+                        <input type="email" class="form-control" name="uname" id="emailInput" placeholder="Enter user-email">
+                    </div><!-- username div ends-->
+                      <div class="mb-3">
+                        <label for="contactInput" class="form-label"><strong>Contact:</strong></label>
+                            <input type="text"
+                            pattern="[987][0-9]{9}"
+                            title="Must start with 9, 8, or 7 and be 10 digits"
+                            class="form-control"
+                            name="unum"
+                            id="contactInput"
+                            maxlength="10"
+                            placeholder="Enter contact number"
+                            required>
+                         </div><!-- contact div ends-->
+                    <div class="mb-3">
+                        <label for="addressInput" class="form-label"><strong>Full Address:</strong></label>
+                        <input type="text" class="form-control" name="uadd" id="addressInput" placeholder="Enter Full Address">
+                    </div><!-- Address div ends-->
+                    <div class="mb-3">
+                        <label for="PasswordInput" class="form-label"><Strong>Password:</Strong></label>
+                        <input type="password" class="form-control" name="upass" id="PasswordInput" placeholder="Enter password">
+                    </div><!-- password div ends-->
+                    <div class="mb-3">
+                        <label for="confPasswordInput" class="form-label"><strong>Confirm Password:</strong></label>
+                        <input type="password" class="form-control" name="ucpass" id="confPasswordInput" placeholder="Enter password again">
+                    </div><!-- confirm password div ends-->
+
+                    <div class="mb-3 mt-3">
+                        <input type="submit" class="btn btn-success" value="Sign-up">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        Already User? <a href="/login">Login</a>
+                    </div>
+                </form>
+            </div>
+        </div> <!-- row div ends-->
+    </div> <!-- container div ends-->
+
+<script>
+document.getElementById("contactInput").addEventListener("input", function(e) {
+    this.value = this.value.replace(/\D/g, '').slice(0, 10);
+});
+</script>
+
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+</html>

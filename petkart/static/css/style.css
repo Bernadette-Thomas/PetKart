@@ -1,0 +1,11 @@
+body {
+    background-image:url('/static/images/paw-bgg2.png'); 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    font-family: 'Poppins', sans-serif;
+    
+  }
+
+  

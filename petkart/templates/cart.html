@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block 'main' %}
+<!--Main start-->
+
+    <div class="row">
+      <!-- Left column: Product Details -->
+      <div class="col-md-8">
+        <h5 class="text-success fw-bold pb-2 mb-2 text-center mt-4">
+          <i class="bi bi-bag-check-fill me-2"></i> CART Details </h5>          
+        {% for x in data %}
+        <div class="row mt-3 mb-3 p-2 border rounded bg-light">
+          <div class="col-md-4">
+            <img src="{{x.pid.pimage.url}}" class="img-fluid rounded" alt="{{x.pid.name}}">
+          </div>
+          <div class="col-md-8">
+            <p><strong>Name:</strong> {{x.pid.name}}</p>
+            <p><strong>Price:</strong> Rs.{{x.pid.price}}</p>
+            <p><strong>Description:</strong> {{x.pid.pdetails}}</p>
+            <p>
+              <strong>Qty:</strong>
+              <a href="/updateqty/0/{{x.id}}" class="btn btn-success btn-sm">-</a>
+              <input type="number" value="{{x.qty}}" class="mx-1" style="width: 50px;" readonly>
+              <a href="/updateqty/1/{{x.id}}" class="btn btn-success btn-sm">+</a>
+            </p>
+            <a href="/remove/{{x.id}}" class="btn btn-danger btn-sm">Remove</a>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    <!-- Place Order: Full width and centered below -->
+    <div class="row mt-4">
+      <div class="col-md-12 text-center">
+        <h5 class="text-center text-success fw-bold border pb-2 mb-4">
+            <i class="bi bi-bag-check-fill me-2"></i> Place Order</h5>
+        <p><strong>Total ({{n}} items):</strong> Rs. {{total}}</p>
+        <p><strong>Total Amount:</strong> Rs. {{total}}</p>
+        <a href="/placeorder" class="btn btn-primary btn-lg">Place Order</a>
+      </div>
+    </div>
+  </div><br><br><br>
+        
+<!--main end-->
+{% endblock 'main' %}

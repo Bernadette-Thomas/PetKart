@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About Us{% endblock %}
+{% block 'main' %}
+    <section style="padding: 40px; font-family: Arial, sans-serif;">
+        <h2 style="text-align: center; font-weight: bold;"><strong>🐾ABOUT US🐾</strong></h2>
+      
+        <!-- Section 1 -->
+        <div style="display: flex; align-items: center; margin: 40px 0; flex-wrap: wrap;">
+          <img src="{% static 'images/doctor.jpg' %}"alt="About doctor" style="border-radius: 10px; margin-right: 5%;" width="360px" height="500px">
+          <p style="flex: 1; font-size: 18px; line-height: 1.6;">
+             <strong>💛About the Founder- 
+                From the time she could walk, Dr. Mira was surrounded by the paws, feathers, and whiskers of animals. Growing up in a home filled with cats, dogs, squirrels, and even birds, her love for animals wasn’t just a phase — it was a calling. She knew early on that she wanted to care for them, speak up for them, and create a world where they were loved and nurtured just like any other member of the family.
+                Becoming a veterinarian was only the beginning. After spending years treating pets and understanding what pet parents truly need, she realized there was a gap — not just in quality pet products, but in trust. And so, at the age of 32, PetKart was born. A dream that started with a heart full of love and a home full of fur.
+                Now, 7 years later, PetKart isn’t just a store — it’s a trusted space for thousands of pet parents. Dr. Mira's hands-on care, her vet expertise, and her never-ending passion for animals are what make PetKart truly special. Every product is chosen with care, and every pet is treated like her own.
+                Because to her, they’re not just pets. They’re family. 💛
+          </p></strong>
+        </div>
+      
+        <!-- Section 2 -->
+        <div style="display: flex; align-items: center; margin: 40px 0; flex-wrap: wrap-reverse;">
+          <p style="flex: 1; font-size: 18px; line-height: 1.6; margin-right: 5%;">
+              <strong>🛒 About the Store- 
+            What started as a humble venture selling quality pet food quickly became a trusted name in the pet community. For the first two years, PetKart focused solely on one thing — nutritious, vet-approved food for pets of all kinds. Dr. Mira wanted to make sure that pet parents had access to the very best.
+            The love and trust poured in. As PetKart’s reputation grew, so did its offerings. Listening to the needs of pet parents, the store slowly evolved. Today, PetKart is a one-stop online store for a pet— from tail wags to purrs and chirps.            
+            With a growing team of animal lovers and experts behind the scenes, PetKart continues to combine care, quality, and convenience — delivering not just products, but joy, right to your doorstep.
+          </p></strong>
+          <img src="{% static 'images/store.jpg' %}"alt="About store" style="border-radius: 10px; margin-right: 5%;" width="520px" height="340px">
+        </div>
+      
+        <!-- Section 3 -->
+        <div style="display: flex; align-items: center; margin: 40px 0; flex-wrap: wrap;">
+          <img src="{% static 'images/petlove.jpg' %}"alt="About store" style="border-radius: 10px; margin-right: 5%;" width="520px" height="340px">
+          <p style="flex: 1; font-size: 18px; line-height: 1.6;">
+            <strong>🌟 Our Promise & Vision- 
+            At PetKart, we believe that pets deserve the same love, care, and attention as any family member. That’s why everything we do — from curating safe products to offering friendly support — is rooted in compassion and trust. We’re more than just a store; we’re a community of pet lovers who understand the joy and responsibility of caring for animals.            
+            As we grow, our mission stays the same: to make pet parenting easier, happier, and more meaningful. Whether you're welcoming your first puppy or caring for a senior cat, PetKart is here to walk that journey with you — every step, every pawprint.            
+            Because when pets are happy, families are complete. 🐾
+          </p></strong>
+        </div>
+      </section>
+    
+{% endblock 'main' %}
